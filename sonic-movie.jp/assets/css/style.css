@@ -1,0 +1,504 @@
+@charset "UTF-8";
+
+/* ==================================================
+  Variables & Reset
+================================================== */
+:root {
+  --z-index--trailer: 1500;
+  --z-index--loading: 1000;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+}
+
+html, body, div, span, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, code, em, img, strong, sub, sup,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend, table,
+article, aside, figure, figcaption, footer, header, nav, section,
+time, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+}
+
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section, main, picture {
+  display: block;
+}
+
+body {
+  line-height: 1;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+blockquote::before, blockquote::after,
+q::before, q::after {
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img, svg {
+  vertical-align: top;
+  width: 100%;
+  height: auto;
+}
+
+button {
+  display: block;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+input {
+  vertical-align: middle;
+  width: auto;
+}
+
+input[type="radio"], input[type="checkbox"] {
+  margin: 0;
+}
+
+label {
+  font-weight: normal;
+}
+
+strong {
+  font-weight: bold;
+}
+
+sup {
+  vertical-align: top;
+  font-size: smaller;
+  display: inline-block;
+  transform: translateY(-0.1em);
+}
+
+/* ==================================================
+  Base
+================================================== */
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 1200px) {
+  html {
+    font-size: calc(1200 / 1900 * 1px);
+    overflow-x: scroll;
+    min-width: 1200px;
+  }
+}
+
+@media (min-width: 1201px) and (max-width: 1899px) {
+  html {
+    font-size: calc(1 / 1900 * 100vw);
+  }
+}
+
+@media (min-width: 1900px) {
+  html {
+    font-size: 1px;
+  }
+}
+
+html.is-fixed,
+html.is-fixed body {
+  overflow: hidden !important;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+  background: #000;
+  color: #fff;
+  font-weight: 400;
+  line-height: 0;
+  font-feature-settings: "palt" 1;
+  font-family: 'YakuHanJP', "Noto Sans JP", sans-serif !important;
+  font-optical-sizing: auto;
+  letter-spacing: 0.02em;
+}
+
+.mincho {
+  font-family: "Noto Serif JP", serif;
+}
+
+.u_hover {
+  transition: opacity .3s;
+}
+
+.u_hover:hover {
+  opacity: .5;
+  cursor: pointer;
+}
+
+
+/* ==================================================
+  loading
+================================================== */
+.loading {
+  z-index: var(--z-index--loading);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+.is-loaded .loading {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.loading__loader {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 5px solid #0106fb;
+  border-top-color: transparent;
+  animation: a-spin 0.4s linear infinite;
+}
+
+@keyframes a-spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------------------------
+layout
+-------------------------------------------------- */
+.wrapper {
+  position: relative;
+  width: 100%;
+  min-width: 1200px;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+	z-index:100;
+	min-height:900px;
+}
+
+.wrapper > * {
+  width: 100%;
+}
+
+.container {
+	width: 1200px;
+  margin: 0 auto;
+	position:relative;
+}
+
+.inner {
+  width: 100%;
+	height:700px;
+  position: relative;
+}
+
+/* --------------------------------------------------
+footer
+-------------------------------------------------- */
+.position_footer {
+  position: absolute;
+  left: 0;
+  bottom: 20px;
+  width: 100%;
+  min-width: 1200px;
+	height:20px;
+}
+
+.copyright ul{
+	width:100%;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+
+.copyright ul li:nth-child(1){
+	width:200px;
+	margin-left:20px;
+}
+
+.copyright ul li:nth-child(2){
+  font-size: 12px;
+  line-height: 1;
+	font-weight:500;
+	color:#77797a;
+	text-align:center;
+}
+
+.copyright ul li:nth-child(3){
+	margin-right:20px;
+	width:200px;
+	text-align:right;
+}
+
+.copyright ul li:nth-child(3) a{
+  font-size: 12px;
+  line-height: 1;
+	font-weight:500;
+	color:#77797a;
+}
+
+/* share */
+.share {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10rem;
+  font-size: 0;
+  line-height: 0;
+  margin-top: 20rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s;
+}
+
+.share.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* sns */
+.sns {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 110;
+}
+
+.sns__list {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 13px;
+}
+
+.sns__item {
+  width: 23px;
+  line-height: 0;
+}
+
+.sns__item--youtube { width: 28px; }
+.sns__item--tiktok  { width: 20px; }
+.sns__item--x  { width: 20px; }
+
+.sns__item > * {
+  display: block;
+}
+
+.js-toggle-share:hover{
+	cursor:pointer;
+}
+
+/* ==================================================
+  YouTube Modal
+================================================== */
+.yt-overlay {
+  z-index: var(--z-index--trailer);
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000;
+  overflow: hidden;
+}
+
+.is-youtube-overHeight .yt-overlay {
+  overflow-y: scroll;
+}
+
+.yt-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.yt-close,
+.yt-closeArea {
+  z-index: 300;
+  position: absolute;
+}
+
+.yt-close {
+  width: 70rem;
+  height: 70rem;
+  top: 0rem;
+  right: -70rem;
+}
+
+.yt-closeArea {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100rem;
+}
+
+.yt-videoWrap {
+  width: 100%;
+  min-height: 100vh;
+  position: absolute;
+  inset: 0;
+  padding: 30rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.is-youtube-overHeight .yt-videoWrap {
+  align-items: flex-start;
+}
+
+.yt-video {
+  width: 1000rem;
+  position: relative;
+  margin: 0 auto;
+  padding: 100rem 0;
+  pointer-events: none;
+}
+
+.yt-video > * {
+  pointer-events: auto;
+}
+
+.yt-player-iframeWrap {
+  position: relative;
+  z-index: 2000;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  background: #000;
+}
+
+.yt-player-iframeWrap::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  margin: auto;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  border-top-color: transparent;
+  animation: a-spin 0.4s linear infinite;
+}
+
+.yt-player-iframeWrap iframe {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.yt-tab {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 10rem;
+  margin-top: 20rem;
+  pointer-events: none;
+}
+
+.yt-tab > * {
+  pointer-events: auto;
+}
+
+.yt-tab__item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  line-height: 1.8;
+  width: 320rem;
+  font-weight: 500;
+  min-height: 40rem;
+  background: #fff;
+  color: #000;
+  border: 1px solid #000;
+  padding: 4rem 10rem;
+  font-size: 18rem;
+  transition: background 0.3s, color 0.3s;
+}
+
+.yt-tab__item.is-active,
+.yt-tab__item:hover {
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------
+poster
+-------------------------------------------------- */
+#poster {
+	width: 100%;
+	min-width: 1100rem;
+	height: 100%;
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 9999;
+	display: none;
+	background:rgba(255,255,255,1.0);
+	overflow:hidden;
+}
+
+.poster_main{
+	width:100%;
+	height:100%;
+	position: relative;
+  justify-content: center;
+  align-items: center;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-flex-wrap: wrap;
+	flex-wrap: wrap;
+}
+
+.poster_main_inner{
+	width:636rem;
+  margin: 0 auto;
+	position: relative;
+}
+
+#poster .yt-close {
+  z-index: 300;
+  position: absolute;
+  width: 64rem;
+  height: 64rem;
+  top: 0;
+  right: -80rem;
+}
